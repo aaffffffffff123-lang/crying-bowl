@@ -1348,15 +1348,17 @@ class ExtraController {
     `;
     document.head.append(style);
     const nav = $('#modeSwitch');
-    for (const [mode, label] of [['tingsha', '띵샤'], ['ocarina', '오카리나']]) {
-      const b = document.createElement('button'); b.id = `show-${mode}`; b.className = 'extra-tab'; b.type = 'button'; b.title = label;
-      b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', 'false'); b.innerHTML = ICONS[mode];
+    for (const mode of ['tingsha', 'ocarina']) {
+      const b = document.createElement('button'); b.id = `show-${mode}`; b.className = 'extra-tab'; b.type = 'button'; bowlLocale.bind(b, 'tip', mode);
+      bowlLocale.bind(b, 'label', mode); b.setAttribute('aria-pressed', 'false'); b.innerHTML = ICONS[mode];
       b.addEventListener('click', () => this.select(mode)); nav.append(b);
     }
     const controls = document.createElement('div'); controls.id = 'extraControls';
-    controls.innerHTML = '<button id="extraAction" type="button"></button><button id="extraStop" type="button" aria-label="멈춤" title="멈춤"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg></button>';
+    controls.innerHTML = '<button id="extraAction" type="button"></button><button id="extraStop" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg></button>';
     const hint = document.createElement('p'); hint.id = 'extraHint';
     $('#dock').append(controls, hint);
+    bowlLocale.bind($('#extraStop'), 'label', 'stop');
+    bowlLocale.bind($('#extraStop'), 'tip', 'stop');
     const act = $('#extraAction');
     act.addEventListener('pointerdown', e => { e.preventDefault(); try { act.setPointerCapture(e.pointerId); } catch (_) {} this.press('button'); });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) act.addEventListener(type, () => this.release('button'));
@@ -1377,13 +1379,13 @@ class ExtraController {
       }, { capture: true, passive: false });
     }
     window.addEventListener('keydown', e => {
-      if (!this.mode || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+      if (bowlLocale.editing(e) || !this.mode || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
       if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); app.appendix(false); return; }
       if (e.code === 'Space') { e.preventDefault(); e.stopImmediatePropagation(); this.stop(); return; }
       if (e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) this.press('key'); return; }
       if (/^Digit[1-8]$/.test(e.code) || ['ArrowLeft', 'ArrowRight'].includes(e.key) || 'asdfghjkr'.includes(e.key.toLowerCase())) e.stopImmediatePropagation();
     }, true);
-    window.addEventListener('keyup', e => { if (this.mode && e.key === 'Enter') { e.preventDefault(); this.release('key'); } }, true);
+    window.addEventListener('keyup', e => { if (this.mode && e.key === 'Enter' && (!bowlLocale.editing(e) || this.holding === 'key')) { e.preventDefault(); this.release('key'); } }, true);
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stop(); });
     window.addEventListener('blur', () => { this.release('pointer'); this.release('button'); this.release('key'); });
     this.lastInput = -1e9;
@@ -1430,16 +1432,16 @@ class ExtraController {
     this.visual.setMode(mode);
     this.mode = mode; this.level = 0; this.lastStrike = -99;
     document.body.classList.add('extra-instrument');
-    $('#extraAction').textContent = mode === 'tingsha' ? '부딪히기' : '한숨 쉬기';
-    $('#extraHint').textContent = mode === 'tingsha' ? '띵샤를 눌러 부딪치세요 · 연달아 치면 비명이 커집니다' : '누르고 있으면 숨을 들이쉬고, 떼면 한숨을 쉽니다';
-    $('#stage').setAttribute('aria-label', mode === 'tingsha' ? '띵샤 — 누르거나 Enter로 부딪치기, Space로 멈춤' : '오카리나 — 누르고 있으면 들숨, 떼면 한숨. Enter로도 됩니다');
+    bowlLocale.bind($('#extraAction'), 'msg', mode === 'tingsha' ? 'clash' : 'sigh');
+    bowlLocale.bind($('#extraHint'), 'msg', mode === 'tingsha' ? 'tingshaHint' : 'ocarinaHint');
+    bowlLocale.bind($('#stage'), 'label', mode === 'tingsha' ? 'tingshaStage' : 'ocarinaStage');
     this.updateTabs();
   }
   updateTabs() {
     if (this.mode) for (const id of ['#showBowls', '#showFrog']) { const el = $(id); if (!el) continue; el.classList.remove('active'); el.setAttribute('aria-pressed', 'false'); }
     for (const mode of ['tingsha', 'ocarina']) { const b = $(`#show-${mode}`); if (!b) continue; b.classList.toggle('active', this.mode === mode); b.setAttribute('aria-pressed', String(this.mode === mode)); }
   }
-  leave() { ++this.request; this.stop(); this.mode = null; PLAY.drone.level = DRONE_BASE; this.droneMix = 1; this.visual.setMode(null); document.body.classList.remove('extra-instrument'); $('#stage').setAttribute('aria-label', '크라잉볼 — 악기를 눌러 연주'); this.updateTabs(); }
+  leave() { ++this.request; this.stop(); this.mode = null; PLAY.drone.level = DRONE_BASE; this.droneMix = 1; this.visual.setMode(null); document.body.classList.remove('extra-instrument'); bowlLocale.bind($('#stage'), 'label', 'stageBowls'); this.updateTabs(); }
   async press(from) {
     const mode = this.mode; if (!mode || !this.app.audio.ready) return;
     if (this.app.audio.ctx.state === 'suspended') { try { await this.app.audio.ctx.resume(); } catch (_) {} }

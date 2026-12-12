@@ -104,33 +104,50 @@ header .icon{width:38px;height:38px;min-width:38px}.toolbar{gap:7px!important}
 #showFrog svg{width:34px;height:34px}
 @media(max-width:700px){#modeSwitch{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#showFrog{width:52px;height:52px;border-radius:14px}#showFrog svg{width:32px;height:32px}#dock{width:min(260px,calc(100vw - 70px))!important;left:calc(50% - 18px)!important}}
 
-/* v0.9: 아래쪽 모드 스위치 (보울·개구리 전환과 같은 모양) */#forceRow{gap:12px!important;align-items:center;justify-content:center}.modeStrip{display:flex;border:1px solid rgba(194,166,117,.42);border-radius:16px;background:rgba(18,21,25,.88);box-shadow:0 12px 32px #0008;overflow:hidden}.modeStrip[hidden]{display:none!important}#forceRow .modeStrip button{display:grid!important;place-items:center;width:52px!important;height:52px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:.36;filter:saturate(.45);transition:opacity .2s,background .2s}#forceRow .modeStrip button+button{border-left:1px solid rgba(194,166,117,.18)!important}#forceRow .modeStrip button.active{opacity:1;filter:none;background:rgba(125,94,48,.34)!important}#forceRow .modeStrip svg{width:38px!important;height:38px!important;display:block}@media(max-width:700px){#forceRow .modeStrip button{width:46px!important;height:46px!important}#forceRow .modeStrip svg{width:34px!important;height:34px!important}}#modeSwitch{display:flex!important;opacity:0;pointer-events:none;transition:opacity .6s;border:1px solid rgba(194,166,117,.42);border-radius:16px;background:rgba(18,21,25,.88);box-shadow:0 12px 32px #0008;overflow:hidden}.playing #modeSwitch{opacity:1;pointer-events:auto}#showBowls,#showFrog{display:grid!important;place-items:center;width:50px!important;height:50px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:.36;filter:saturate(.45);transition:opacity .2s,background .2s}#showBowls.active,#showFrog.active{opacity:1;filter:none;background:rgba(125,94,48,.34)!important}#showBowls svg,#showFrog svg{width:36px!important;height:36px!important}#arcadeFace{position:fixed;z-index:6;left:calc(10px + env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom));width:36px;height:36px;padding:4px;line-height:0;opacity:.8;touch-action:manipulation}#arcadeFace svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(1px 2px 1.5px #0006)}#arcadeFace:active svg{transform:scale(.88)}.bottom-left{left:58px!important}.appendix #dock{display:block!important}@media(max-width:700px){#showBowls,#showFrog{width:46px!important;height:46px!important}#showBowls svg,#showFrog svg{width:33px!important;height:33px!important}}</style>
+/* v0.9: 아래쪽 모드 스위치 (보울·개구리 전환과 같은 모양) */#forceRow{gap:12px!important;align-items:center;justify-content:center}.modeStrip{display:flex;border:1px solid rgba(194,166,117,.42);border-radius:16px;background:rgba(18,21,25,.88);box-shadow:0 12px 32px #0008;overflow:hidden}.modeStrip[hidden]{display:none!important}#forceRow .modeStrip button{display:grid!important;place-items:center;width:52px!important;height:52px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:.36;filter:saturate(.45);transition:opacity .2s,background .2s}#forceRow .modeStrip button+button{border-left:1px solid rgba(194,166,117,.18)!important}#forceRow .modeStrip button.active{opacity:1;filter:none;background:rgba(125,94,48,.34)!important}#forceRow .modeStrip svg{width:38px!important;height:38px!important;display:block}@media(max-width:700px){#forceRow .modeStrip button{width:46px!important;height:46px!important}#forceRow .modeStrip svg{width:34px!important;height:34px!important}}#modeSwitch{display:flex!important;opacity:0;pointer-events:none;transition:opacity .6s;border:1px solid rgba(194,166,117,.42);border-radius:16px;background:rgba(18,21,25,.88);box-shadow:0 12px 32px #0008;overflow:hidden}.playing #modeSwitch{opacity:1;pointer-events:auto}#showBowls,#showFrog{display:grid!important;place-items:center;width:50px!important;height:50px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:.36;filter:saturate(.45);transition:opacity .2s,background .2s}#showBowls.active,#showFrog.active{opacity:1;filter:none;background:rgba(125,94,48,.34)!important}#showBowls svg,#showFrog svg{width:36px!important;height:36px!important}#arcadeFace{position:fixed;z-index:6;left:calc(10px + env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom));width:36px;height:36px;padding:4px;line-height:0;opacity:.8;touch-action:manipulation}#arcadeFace svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(1px 2px 1.5px #0006)}#arcadeFace:active svg{transform:scale(.88)}.bottom-left{left:58px!important}.appendix #dock{display:block!important}@media(max-width:700px){#showBowls,#showFrog{width:46px!important;height:46px!important}#showBowls svg,#showFrog svg{width:33px!important;height:33px!important}}
+#languageButton span { display:inline-flex; align-items:baseline; font-size:14px; line-height:1; }
+#languageButton small { font-size:9px; }
+#languageDialog { width:min(280px,90vw); padding:20px; border:1px solid #907752; border-radius:12px; background:#15191f; color:#e9decc; box-shadow:0 15px 50px #0009; }
+#languageDialog::backdrop { background:rgb(6 8 12 / .58); }
+#languageDialog label { display:block; margin-bottom:10px; font-weight:bold; }
+#languageDialog select,#languageDialog button { width:100%; min-height:44px; padding:8px 10px; font:inherit; color:inherit; background:#22262b; border:1px solid #79674c; border-radius:6px; }
+#languageDialog button { margin-top:12px; }
+#error [data-open-language] { background:#22262b; color:inherit; border:1px solid #79674c; border-radius:4px; padding:9px 14px; }
+</style>
 </head>
 <body>
-<canvas id="stage" tabindex="0" aria-label="다섯 크라잉볼과 세 아기보울. 볼을 두드리거나 숫자 1부터 8로 연주합니다. 배경을 끌면 바깥에서 둘러봅니다."></canvas><div id="vignette"></div>
+<canvas id="stage" tabindex="0" data-label="stageBowls" aria-label="다섯 크라잉볼과 세 아기보울. 볼을 두드리거나 숫자 1부터 8로 연주합니다. 배경을 끌면 바깥에서 둘러봅니다."></canvas><div id="vignette"></div>
 <header><div><div class="brand">CRYING BOWL<small></small></div></div><div class="toolbar">
-<button id="wind" class="icon" title="바람 연주 켜기 / 끄기" aria-label="바람 연주" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M5 16h5a2.5 2.5 0 1 1-2.5 2.5"/></svg></button>
-<button id="damp" class="icon" title="가라앉히기 · 스페이스" aria-label="울림 가라앉히기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9c0 7 3 10 8 10s8-3 8-10M3 8h18M7 4v2m5-4v4m5-2v2"/></svg></button>
-<button id="mute" class="icon" title="소리 켜기 / 끄기" aria-label="소리 끄기" aria-pressed="false"></button>
-<button id="tune" class="icon" title="소리 조율" aria-label="소리 조율" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v18M12 3v18M19 3v18"/><path d="M2 8h6m1 9h6m1-11h6" stroke-width="3"/></svg></button>
-<button id="appendix" class="icon" aria-label="개구리" title="부록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17c-2-7 1-11 8-11s10 4 8 11M4 17h16M7 6l1-3 3 3 3-3 2 4M7 12q5 3 10 0M6 17l-1 3m13-3 1 3"/></svg></button><button id="cameraMode" class="icon" title="둘러보기 · 드래그로 시점 이동" aria-label="둘러보기 모드" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button><button id="resetCamera" class="icon" title="처음 시점으로" aria-label="처음 시점으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10a7.5 7.5 0 1 1 .5 6M5 4v6h6"/></svg></button>
-<button id="fullscreen" class="icon" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+<button id="wind" class="icon" data-tip="windToggle" title="바람 연주 켜기 / 끄기" data-label="wind" aria-label="바람 연주" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M5 16h5a2.5 2.5 0 1 1-2.5 2.5"/></svg></button>
+<button id="damp" class="icon" data-tip="dampTip" title="가라앉히기 · 스페이스" data-label="damp" aria-label="울림 가라앉히기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9c0 7 3 10 8 10s8-3 8-10M3 8h18M7 4v2m5-4v4m5-2v2"/></svg></button>
+<button id="languageButton" class="icon" type="button" data-open-language aria-haspopup="dialog" aria-controls="languageDialog" aria-label="언어"><span aria-hidden="true">文<small>A</small></span></button>
+<button id="mute" class="icon" data-tip="soundToggle" title="소리 켜기 / 끄기" data-label="mute" aria-label="소리 끄기" aria-pressed="false"></button>
+<button id="tune" class="icon" data-tip="tune" title="소리 조율" data-label="tune" aria-label="소리 조율" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v18M12 3v18M19 3v18"/><path d="M2 8h6m1 9h6m1-11h6" stroke-width="3"/></svg></button>
+<button id="appendix" class="icon" data-label="frog" aria-label="개구리" data-tip="appendix" title="부록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17c-2-7 1-11 8-11s10 4 8 11M4 17h16M7 6l1-3 3 3 3-3 2 4M7 12q5 3 10 0M6 17l-1 3m13-3 1 3"/></svg></button><button id="cameraMode" class="icon" data-tip="lookTip" title="둘러보기 · 드래그로 시점 이동" data-label="look" aria-label="둘러보기 모드" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button><button id="resetCamera" class="icon" data-tip="resetView" title="처음 시점으로" data-label="resetView" aria-label="처음 시점으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10a7.5 7.5 0 1 1 .5 6M5 4v6h6"/></svg></button>
+<button id="fullscreen" class="icon" data-tip="full" title="전체 화면" data-label="full" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
 </div></header>
-<div id="load">준비 중</div>
-<section id="intro"><h1>CRYING BOWL</h1><p></p><button id="start" disabled>준비 중</button><span class="quiet"></span></section>
-<div id="modeSwitch"><button id="showBowls" class="active" aria-pressed="true" aria-label="크라잉볼"></button><button id="showFrog" aria-pressed="false" aria-label="개구리"></button></div><div id="dock"><div id="viewNav"><button id="prevBowl" aria-label="왼쪽으로 돌아보기">‹</button><span id="focusLabel">01 <em>/ 08</em></span><button id="nextBowl" aria-label="오른쪽으로 돌아보기">›</button></div><div class="notes" role="group" aria-label="볼 연주">
-<button class="note" data-id="0" aria-label="큰 볼, A, 단축키 1">A<small>1</small></button><button class="note" data-id="1" aria-label="왼쪽 볼, C, 단축키 2">C<small>2</small></button><button class="note" data-id="2" aria-label="뒤쪽 왼쪽 볼, E, 단축키 3">E<small>3</small></button><button class="note" data-id="3" aria-label="오른쪽 볼, G, 단축키 4">G<small>4</small></button><button class="note" data-id="4" aria-label="뒤쪽 오른쪽 볼, D, 단축키 5">D<small>5</small></button>
-<span class="note-divider"></span><button class="note baby" data-id="5" aria-label="아기보울 A, 숫자 6">a<small>6</small></button><button class="note baby" data-id="6" aria-label="아기보울 C, 숫자 7">c<small>7</small></button><button class="note baby" data-id="7" aria-label="아기보울 E, 숫자 8">e<small>8</small></button></div><div id="forceRow"><span>타격</span><button data-force="0.40">약</button><button data-force="0.78" class="chosen">보통</button><button data-force="1.16">강</button><div id="bowlModes" class="modeStrip" role="group" aria-label="볼 자동 연주"><button data-mode="stop" aria-label="모두 멈춤" title="모두 멈춤"></button><button data-mode="solo" aria-label="혼자 울기" title="혼자 울기"></button><button data-mode="song" aria-label="곡 연주" title="곡 연주"></button><button data-mode="wail" aria-label="다 같이 울기" title="다 같이 울기"></button></div><div id="frogModes" class="modeStrip" hidden role="group" aria-label="개구리 자동 연주"><button data-mode="stop" aria-label="멈춤" title="멈춤"></button><button data-mode="solo" aria-label="혼자 긁기" title="혼자 긁기"></button><button data-mode="groove" aria-label="리듬" title="리듬"></button></div></div><div id="quickControls"><label>음량 <input id="simpleVolume" type="range" min="0" max="180" value="110"></label><label>맥놀이 · 잔향 <input id="simpleSpace" type="range" min="0" max="100" value="58"></label></div><p id="hint">볼을 두드리세요</p></div><div id="appendixDock" hidden><button id="backBowl">← 크라잉볼</button><p>등을 왕복해서 긁어보세요. 멈춰도 막대는 잠깐 남아 있습니다.</p><button id="scrapeButton">한 번 길게 긁기</button></div>
+<div id="load" data-msg="loading">준비 중</div>
+<section id="intro"><h1>CRYING BOWL</h1><p></p><button id="start" disabled data-msg="loading">준비 중</button><span class="quiet"></span></section>
+<div id="modeSwitch"><button id="showBowls" class="active" aria-pressed="true" data-label="bowls" aria-label="크라잉볼"></button><button id="showFrog" aria-pressed="false" data-label="frog" aria-label="개구리"></button></div><div id="dock"><div id="viewNav"><button id="prevBowl" data-label="lookLeft" aria-label="왼쪽으로 돌아보기">‹</button><span id="focusLabel">01 <em>/ 08</em></span><button id="nextBowl" data-label="lookRight" aria-label="오른쪽으로 돌아보기">›</button></div><div class="notes" role="group" data-label="playBowls" aria-label="볼 연주">
+<button class="note" data-id="0" data-label="note1" aria-label="큰 볼, A, 단축키 1">A<small>1</small></button><button class="note" data-id="1" data-label="note2" aria-label="왼쪽 볼, C, 단축키 2">C<small>2</small></button><button class="note" data-id="2" data-label="note3" aria-label="뒤쪽 왼쪽 볼, E, 단축키 3">E<small>3</small></button><button class="note" data-id="3" data-label="note4" aria-label="오른쪽 볼, G, 단축키 4">G<small>4</small></button><button class="note" data-id="4" data-label="note5" aria-label="뒤쪽 오른쪽 볼, D, 단축키 5">D<small>5</small></button>
+<span class="note-divider"></span><button class="note baby" data-id="5" data-label="note6" aria-label="아기보울 A, 숫자 6">a<small>6</small></button><button class="note baby" data-id="6" data-label="note7" aria-label="아기보울 C, 숫자 7">c<small>7</small></button><button class="note baby" data-id="7" data-label="note8" aria-label="아기보울 E, 숫자 8">e<small>8</small></button></div><div id="forceRow"><span data-msg="strike">타격</span><button data-force="0.40" data-msg="soft">약</button><button data-force="0.78" class="chosen" data-msg="medium">보통</button><button data-force="1.16" data-msg="hard">강</button><div id="bowlModes" class="modeStrip" role="group" data-label="bowlAuto" aria-label="볼 자동 연주"><button data-mode="stop" data-label="stopAll" aria-label="모두 멈춤" data-tip="stopAll" title="모두 멈춤"></button><button data-mode="solo" data-label="soloCry" aria-label="혼자 울기" data-tip="soloCry" title="혼자 울기"></button><button data-mode="song" data-label="song" aria-label="곡 연주" data-tip="song" title="곡 연주"></button><button data-mode="wail" data-label="wail" aria-label="다 같이 울기" data-tip="wail" title="다 같이 울기"></button></div><div id="frogModes" class="modeStrip" hidden role="group" data-label="frogAuto" aria-label="개구리 자동 연주"><button data-mode="stop" data-label="stop" aria-label="멈춤" data-tip="stop" title="멈춤"></button><button data-mode="solo" data-label="scrapeSolo" aria-label="혼자 긁기" data-tip="scrapeSolo" title="혼자 긁기"></button><button data-mode="groove" data-label="groove" aria-label="리듬" data-tip="groove" title="리듬"></button></div></div><div id="quickControls"><label><span data-msg="volume">음량</span> <input id="simpleVolume" type="range" min="0" max="180" value="110"></label><label><span data-msg="space">맥놀이 · 잔향</span> <input id="simpleSpace" type="range" min="0" max="100" value="58"></label></div><p id="hint" data-msg="tapBowls">볼을 두드리세요</p></div><div id="appendixDock" hidden><button id="backBowl" data-msg="backBowls">← 크라잉볼</button><p data-msg="frogHelp">등을 왕복해서 긁어보세요. 멈춰도 막대는 잠깐 남아 있습니다.</p><button id="scrapeButton" data-msg="longScrape">한 번 길게 긁기</button></div>
 <div class="bottom-left"><div id="resonance"><i></i><i></i><i></i></div><span></span></div>
-<aside id="settings" hidden aria-label="소리 조율"><button id="closeSettings" aria-label="닫기">×</button><h2>소리 조율</h2><div id="profileLabel">01 · A — 211806 원본</div>
-<label class="slider">전체 음량<input id="volume" type="range" min="0" max="180" value="110" aria-label="전체 음량"></label>
-<label class="slider">울분<input id="cry" type="range" min="0" max="100" value="78" aria-label="울분, 목소리 공명 비중"></label>
-<label class="slider">맥놀이<input id="waves" type="range" min="0" max="150" value="100" aria-label="맥놀이와 소리 떨림"></label>
-<label class="slider">잔향<input id="room" type="range" min="0" max="100" value="48" aria-label="공간 잔향"></label>
-<label class="slider">레퍼런스<input id="reference" type="range" min="0" max="100" value="68" aria-label="레퍼런스 공명 비중"></label><label class="slider">갈라짐<input id="fracture" type="range" min="0" max="100" value="48" aria-label="울음의 음정 갈라짐, 지지직 왜곡음 없음"></label><label class="slider">눈물<input id="tears" type="range" min="20" max="160" value="100" aria-label="물방울 양"></label><label class="slider">일그러짐<input id="wrinkles" type="range" min="30" max="140" value="100" aria-label="표정과 주름 강도"></label><label class="check"><input id="original" type="checkbox">211806 원본 소리로 비교</label><label class="check"><input id="uiSound" type="checkbox" checked>UI 팅샤 소리</label><label class="check"><input id="harmony" type="checkbox" checked>낮은 화음 깔기</label><label class="check"><input id="motion" type="checkbox">진동과 빛의 파동 줄이기</label>
-<p>숫자 1–8 · A S D F G H J K로 연주<br>Shift를 함께 누르면 더 강하게<br>두드릴 때마다 한 단계씩 · 일곱 단계<br>Space: 울림 가라앉히기<br>바람 아이콘: 볼들이 천천히 함께 울립니다<br>배경 드래그 / 우클릭 드래그: 둘러보기<br>마우스 휠 / 두 손가락: 거리 조절<br>좌우 화살표: 원 바깥에서 72° 돌아보기<br>볼 버튼은 소리만 내며 시점을 바꾸지 않습니다<br><button id="copyValues" class="plain">설정값 복사</button> <button id="resetValues" class="plain">설정 초기화</button></p></aside>
-<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a><div id="toast" role="status"></div><div id="error" hidden><div><strong>울림을 시작하지 못했습니다.</strong><p id="errorText"></p><button id="retry">다시 열기</button></div></div>
+<aside id="settings" hidden data-label="tune" aria-label="소리 조율"><button id="closeSettings" data-label="close" aria-label="닫기">×</button><h2 data-msg="tune">소리 조율</h2><div id="profileLabel" data-msg="originalProfile">01 · A — 211806 원본</div>
+<label class="slider"><span data-msg="master">전체 음량</span><input id="volume" type="range" min="0" max="180" value="110" data-label="master" aria-label="전체 음량"></label>
+<label class="slider"><span data-msg="anguish">울분</span><input id="cry" type="range" min="0" max="100" value="78" data-label="anguishAria" aria-label="울분, 목소리 공명 비중"></label>
+<label class="slider"><span data-msg="beats">맥놀이</span><input id="waves" type="range" min="0" max="150" value="100" data-label="beatsAria" aria-label="맥놀이와 소리 떨림"></label>
+<label class="slider"><span data-msg="reverb">잔향</span><input id="room" type="range" min="0" max="100" value="48" data-label="room" aria-label="공간 잔향"></label>
+<label class="slider"><span data-msg="reference">레퍼런스</span><input id="reference" type="range" min="0" max="100" value="68" data-label="refAria" aria-label="레퍼런스 공명 비중"></label><label class="slider"><span data-msg="crack">갈라짐</span><input id="fracture" type="range" min="0" max="100" value="48" data-label="crackAria" aria-label="울음의 음정 갈라짐, 지지직 왜곡음 없음"></label><label class="slider"><span data-msg="tears">눈물</span><input id="tears" type="range" min="20" max="160" value="100" data-label="dropAmount" aria-label="물방울 양"></label><label class="slider"><span data-msg="distort">일그러짐</span><input id="wrinkles" type="range" min="30" max="140" value="100" data-label="wrinkleAria" aria-label="표정과 주름 강도"></label><label class="check"><input id="original" type="checkbox"><span data-msg="compare">211806 원본 소리로 비교</span></label><label class="check"><input id="uiSound" type="checkbox" checked><span data-msg="uiTing">UI 팅샤 소리</span></label><label class="check"><input id="harmony" type="checkbox" checked><span data-msg="harmony">낮은 화음 깔기</span></label><label class="check"><input id="motion" type="checkbox"><span data-msg="motion">진동과 빛의 파동 줄이기</span></label>
+<p><span data-msg="keys">숫자 1–8 · A S D F G H J K로 연주</span><br><span data-msg="shift">Shift를 함께 누르면 더 강하게</span><br><span data-msg="steps">두드릴 때마다 한 단계씩 · 일곱 단계</span><br><span data-msg="dampKey">Space: 울림 가라앉히기</span><br><span data-msg="windHelp">바람 아이콘: 볼들이 천천히 함께 울립니다</span><br><span data-msg="dragHelp">배경 드래그 / 우클릭 드래그: 둘러보기</span><br><span data-msg="zoomHelp">마우스 휠 / 두 손가락: 거리 조절</span><br><span data-msg="orbitHelp">좌우 화살표: 원 바깥에서 72° 돌아보기</span><br><span data-msg="noteHelp">볼 버튼은 소리만 내며 시점을 바꾸지 않습니다</span><br><button id="copyValues" class="plain" data-msg="copy">설정값 복사</button> <button id="resetValues" class="plain" data-msg="resetSettings">설정 초기화</button></p></aside>
+<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" data-label="arcadeLink" aria-label="혐규오락실 — 다른 게임 하러 가기" data-tip="arcade" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a><div id="toast" role="status"></div><div id="error" hidden><div><strong data-msg="failed">울림을 시작하지 못했습니다.</strong><p id="errorText"></p><button type="button" data-open-language aria-haspopup="dialog" aria-controls="languageDialog" data-msg="language">언어</button> <button id="retry" data-msg="retry">다시 열기</button></div></div>
 
+
+<dialog id="languageDialog" aria-labelledby="languageLabel">
+  <label for="languagePicker" id="languageLabel" data-msg="language">언어</label>
+  <select id="languagePicker"><option value="auto">자동</option></select>
+  <button type="button" id="languageReturn" data-msg="back">돌아가기</button>
+</dialog>
+<script src="./locale.js?v=1"></script>
 <script>
 'use strict';
 const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
@@ -388,7 +405,7 @@ void main(){
 class Renderer{
  constructor(canvas){
   this.canvas=canvas;this.gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
-  if(!this.gl)throw new Error('이 기기에서 WebGL 2를 시작하지 못했습니다. 브라우저의 하드웨어 가속을 확인해 주세요.');
+  if(!this.gl)throw bowlLocale.error('noGL');
   const g=this.gl;this.program=this.compile(vertexSource,fragmentSource);g.useProgram(this.program);this.uniforms={};
   for(let i=0;i<g.getProgramParameter(this.program,g.ACTIVE_UNIFORMS);i++){let u=g.getActiveUniform(this.program,i);this.uniforms[u.name.replace('[0]','')]=g.getUniformLocation(this.program,u.name);}
   g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.disable(g.CULL_FACE);g.clearColor(.024,.030,.045,1);
@@ -396,7 +413,7 @@ class Renderer{
  }
  compile(v,f){let g=this.gl,p=g.createProgram();for(let [s,t] of [[v,g.VERTEX_SHADER],[f,g.FRAGMENT_SHADER]]){let sh=g.createShader(t);g.shaderSource(sh,s);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(sh));g.attachShader(p,sh);}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));return p;}
  texture(){let g=this.gl,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([100,68,35,255]));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);return t;}
- resize(w,h,dpr){let g=this.gl;this.width=Math.round(w*dpr);this.height=Math.round(h*dpr);this.canvas.width=this.width;this.canvas.height=this.height;this.rw=Math.max(128,Math.round(this.width*.45));this.rh=Math.max(128,Math.round(this.height*.45));g.bindTexture(g.TEXTURE_2D,this.reflection);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,this.rw,this.rh,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,this.fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,this.reflection,0);g.bindRenderbuffer(g.RENDERBUFFER,this.depth);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT16,this.rw,this.rh);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,this.depth);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw new Error('반사 버퍼를 만들지 못했습니다.');g.bindFramebuffer(g.FRAMEBUFFER,null);}
+ resize(w,h,dpr){let g=this.gl;this.width=Math.round(w*dpr);this.height=Math.round(h*dpr);this.canvas.width=this.width;this.canvas.height=this.height;this.rw=Math.max(128,Math.round(this.width*.45));this.rh=Math.max(128,Math.round(this.height*.45));g.bindTexture(g.TEXTURE_2D,this.reflection);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,this.rw,this.rh,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,this.fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,this.reflection,0);g.bindRenderbuffer(g.RENDERBUFFER,this.depth);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT16,this.rw,this.rh);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,this.depth);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw bowlLocale.error('noBuffer');g.bindFramebuffer(g.FRAMEBUFFER,null);}
  mesh(data,dynamic=false){
   const g=this.gl,m={vao:g.createVertexArray(),vbo:g.createBuffer(),ibo:g.createBuffer(),count:data.indices.length,verts:new Float32Array(data.vertices),dynamic,morph:!!data.targets};
   g.bindVertexArray(m.vao);g.bindBuffer(g.ARRAY_BUFFER,m.vbo);g.bufferData(g.ARRAY_BUFFER,m.verts,dynamic?g.DYNAMIC_DRAW:g.STATIC_DRAW);
@@ -658,14 +675,14 @@ const NOTES=[{name:'A',freq:110},{name:'C',freq:130.812783},{name:'E',freq:164.8
  */
 const CRY_POSES=Object.freeze([
  //                        jaw     grief   wail    tears   snot
- {name:'고요',       open:0,    grief:0,    wail:0,    tears:0,    snot:0},
- {name:'힝',         open:.10,  grief:.12,  wail:0,    tears:.07,  snot:0},
- {name:'흑흑',       open:.22,  grief:.24,  wail:.015, tears:.16,  snot:0},
- {name:'흑윽',       open:.35,  grief:.37,  wail:.055, tears:.29,  snot:.02},
- {name:'크으',       open:.49,  grief:.52,  wail:.14,  tears:.44,  snot:.09},
- {name:'크앙',       open:.65,  grief:.68,  wail:.30,  tears:.62,  snot:.22},
- {name:'끄아아',     open:.81,  grief:.84,  wail:.57,  tears:.81,  snot:.49},
- {name:'절규',       open:.98,  grief:1.03, wail:1,    tears:1,    snot:.90}
+ {get name(){return bowlLocale.text('still');},       open:0,    grief:0,    wail:0,    tears:0,    snot:0},
+ {get name(){return bowlLocale.text('whimper');},         open:.10,  grief:.12,  wail:0,    tears:.07,  snot:0},
+ {get name(){return bowlLocale.text('sniffle');},       open:.22,  grief:.24,  wail:.015, tears:.16,  snot:0},
+ {get name(){return bowlLocale.text('sob');},       open:.35,  grief:.37,  wail:.055, tears:.29,  snot:.02},
+ {get name(){return bowlLocale.text('groan');},       open:.49,  grief:.52,  wail:.14,  tears:.44,  snot:.09},
+ {get name(){return bowlLocale.text('howl');},       open:.65,  grief:.68,  wail:.30,  tears:.62,  snot:.22},
+ {get name(){return bowlLocale.text('wailSound');},     open:.81,  grief:.84,  wail:.57,  tears:.81,  snot:.49},
+ {get name(){return bowlLocale.text('scream');},       open:.98,  grief:1.03, wail:1,    tears:1,    snot:.90}
 ].map(Object.freeze));
 const CRY_MAX=CRY_POSES.length-1;
 function sampleCryPose(level){
@@ -818,7 +835,7 @@ class AudioEngine{
  constructor(){this.ctx=null;this.voices=[];this.volume=1.45;this.cry=.78;this.waves=.92;this.room=.44;this.harmony=true;this.muted=false;this.ready=false;}
  async start(extCtx){
   if(this.ctx){await this.ctx.resume();return;}
-  const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('이 브라우저는 Web Audio를 지원하지 않습니다.');
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)throw bowlLocale.error('noAudio');
   let c=this.ctx=extCtx||createContext(C);if(!extCtx)await c.resume();
   this.bus=c.createGain();this.bus.gain.value=1;this.master=c.createGain();this.master.gain.value=this.volume;
   this.lowcut=c.createBiquadFilter();this.lowcut.type='highpass';this.lowcut.frequency.value=40;
@@ -856,14 +873,14 @@ class AudioEngine{
  * family is used here. No claim is made that the recording contains only one bowl.
  */
 const REF_PROFILES=[
- {label:'211806 원본',file:null,modes:[]},
- {label:'레퍼런스 1 · 6800',file:'1001486800.mp4',root:361.816,
+ {get label(){return bowlLocale.text('original');},file:null,modes:[]},
+ {get label(){return bowlLocale.text('referenceN',1,6800);},file:'1001486800.mp4',root:361.816,
   modes:[[1,.13,5.029,9.8],[673.828/361.816,1,.366,10.8],[1032.715/361.816,.137,3.833,6.4],[1417.969/361.816,.085,.366,4.7]]},
- {label:'레퍼런스 2 · 6813',file:'1001486813.mp4',root:68.848,
+ {get label(){return bowlLocale.text('referenceN',2,6813);},file:'1001486813.mp4',root:68.848,
   modes:[[1,.17,1.636,12.2],[203.613/68.848,1,3.076,10.0],[372.07/68.848,.73,.879,7.7],[580.078/68.848,.05,3.442,4.6]]},
- {label:'레퍼런스 3 · 6815',file:'1001486815.mp4',root:123.047,
+ {get label(){return bowlLocale.text('referenceN',3,6815);},file:'1001486815.mp4',root:123.047,
   modes:[[1,1,.854,11.0],[336.914/123.047,.72,4.932,8.2],[621.094/123.047,.18,.488,5.1],[187.5/123.047,.18,3.906,9.3],[521.484/123.047,.14,6.616,6.6]]},
- {label:'레퍼런스 4 · 6814',file:'1001486814.mp4',root:304.688,
+ {get label(){return bowlLocale.text('referenceN',4,6814);},file:'1001486814.mp4',root:304.688,
   modes:[[1,.79,.391,12.0],[851.074/304.688,1,2.930,10.0],[1570.313/304.688,.114,.366,5.9]]}
 ];
 class ReferenceVoice extends BowlVoice{
@@ -1656,10 +1673,10 @@ class App{
   try{
    this.renderer=new Renderer($('#stage'));await new Promise(r=>setTimeout(r,40));
    this.scene=new Scene(this.renderer);this.loadPrefs();this.resize();this.events();this.ready=true;
-   $('#load').hidden=true;$('#start').disabled=false;$('#start').textContent='시작';this.lastFrame=performance.now();this.loop();this.updateModeToggle(false);
+   $('#load').hidden=true;$('#start').disabled=false;bowlLocale.bind($('#start'),'msg','start');this.lastFrame=performance.now();this.loop();this.updateModeToggle(false);
   }catch(e){this.fail(e);}
  }
- fail(e){this.ready=false;this.errors.push(String(e));console.error(e);if(this.audio.ready)this.audio.damp();$('#errorText').textContent=e.message||String(e);$('#error').hidden=false;$('#load').hidden=true;}
+ fail(e){this.ready=false;this.errors.push(String(e));console.error(e);if(this.audio.ready)this.audio.damp();const el=$('#errorText');if(e.messageKey)bowlLocale.bind(el,'msg',e.messageKey);else{delete el.dataset.msg;el.textContent=e.message||String(e);}$('#error').hidden=false;$('#load').hidden=true;}
  startAudioClock(){
   if(this.audioClock)return;let last=performance.now();
   this.audioClock=setInterval(()=>{const now=performance.now(),dt=Math.min(.10,(now-last)/1000);last=now;if(!this.audio.ready||document.hidden)return;for(const v of this.audio.voices)v.rub*=Math.exp(-dt*3.1);this.audio.tick();},16);
@@ -1669,8 +1686,8 @@ class App{
   this.startPromise=(async()=>{try{await this.audio.start();this.started=true;this.startAudioClock();document.body.classList.add('playing');$('#intro').setAttribute('aria-hidden','true');$('#start').blur();this.updateLabels(true);this.audio.uiTing('open');}catch(e){this.fail(e);}})();
   await this.startPromise;this.startPromise=null;
  }
- toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),1900);}
- updateModeToggle(isAppendix=this.scene?.appendix){const f=$('#showFrog'),b=$('#showBowls');if(!f||!b)return;f.innerHTML=frogToggleIcon;b.innerHTML=bowlToggleIcon;f.classList.toggle('active',!!isAppendix);b.classList.toggle('active',!isAppendix);f.setAttribute('aria-pressed',String(!!isAppendix));b.setAttribute('aria-pressed',String(!isAppendix));f.title='개구리';b.title='크라잉볼';}
+ toast(key){bowlLocale.bind($('#toast'),'msg',key);$('#toast').classList.add('show');clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),1900);}
+ updateModeToggle(isAppendix=this.scene?.appendix){const f=$('#showFrog'),b=$('#showBowls');if(!f||!b)return;f.innerHTML=frogToggleIcon;b.innerHTML=bowlToggleIcon;f.classList.toggle('active',!!isAppendix);b.classList.toggle('active',!isAppendix);f.setAttribute('aria-pressed',String(!!isAppendix));b.setAttribute('aria-pressed',String(!isAppendix));bowlLocale.bind(f,'tip','frog');bowlLocale.bind(b,'tip','bowls');}
  loadPrefs(){
   try{
    const old=JSON.parse(localStorage.getItem('crying-bowl-v1')||'{}'),added=JSON.parse(localStorage.getItem('crying-bowl-v03-additions')||'{}'),saved=JSON.parse(localStorage.getItem('crying-bowl-v04')||'{}'),p={...old,...added,...saved};
@@ -1686,7 +1703,7 @@ class App{
  damp(){this.audio.damp();this.setWind(false);for(const p of this.pointers.values())if(p.mode==='bowl')p.mode='idle';this.scene.creature.level=0;this.scene.creature.lv=0;}
  async appendix(on){
   await this.start();if(!this.audio.ready)return;this.damp();this.releaseAll();this.scene.appendix=on;this.scene.drops=[];this.scene.splashes=[];this.scene.dropBatch.instances=0;
-  document.body.classList.toggle('appendix',on);$('#appendixDock').hidden=!on;$('#appendix').classList.toggle('active',on);$('#appendix').setAttribute('aria-pressed',String(on));$('#appendix').setAttribute('aria-label',on?'크라잉볼로 돌아가기':'개구리 열기');this.updateModeToggle(on);$('#showFrog').setAttribute('aria-pressed',String(on));
+  document.body.classList.toggle('appendix',on);$('#appendixDock').hidden=!on;$('#appendix').classList.toggle('active',on);$('#appendix').setAttribute('aria-pressed',String(on));bowlLocale.bind($('#appendix'),'label',on?'returnBowls':'openFrog');bowlLocale.bind($('#stage'),'label',on?'frogStage':'stageBowls');this.updateModeToggle(on);$('#showFrog').setAttribute('aria-pressed',String(on));
   this.settings(false,false);this.scene.updateCamera();this.audio.uiTing(on?'open':'close');this.updateLabels(true);
   if(!on){this.scene.ensembleOn=false;if(this.groove){this.groove.listen=0;this.groove.paused=true;}}
   this.refreshButtons();
@@ -1703,10 +1720,10 @@ class App{
  events(){
   $('#start').addEventListener('click',()=>this.start());$('#retry').addEventListener('click',()=>location.reload());
   $('#tune').addEventListener('click',()=>this.settings($('#settings').hidden));$('#closeSettings').addEventListener('click',()=>this.settings(false));
-  $('#mute').addEventListener('click',()=>{this.audio.muted=!this.audio.muted;$('#mute').innerHTML=this.audio.muted?speakerOff:speakerOn;$('#mute').setAttribute('aria-pressed',String(this.audio.muted));$('#mute').setAttribute('aria-label',this.audio.muted?'소리 켜기':'소리 끄기');});
+  $('#mute').addEventListener('click',()=>{this.audio.muted=!this.audio.muted;$('#mute').innerHTML=this.audio.muted?speakerOff:speakerOn;$('#mute').setAttribute('aria-pressed',String(this.audio.muted));bowlLocale.bind($('#mute'),'label',this.audio.muted?'unmute':'mute');});
   $('#wind').addEventListener('click',async()=>{await this.start();if(this.audio.ready)this.setWind(!this.wind);});$('#damp').addEventListener('click',()=>this.damp());for(const b of document.querySelectorAll('#bowlModes button'))b.addEventListener('click',()=>this.setMode(b.dataset.mode));for(const b of document.querySelectorAll('#frogModes button'))b.addEventListener('click',()=>this.setFrogMode(b.dataset.mode));$('#showBowls').addEventListener('click',()=>this.appendix(false));$('#showFrog').addEventListener('pointerdown',e=>e.stopPropagation());
   $('#cameraMode').addEventListener('click',()=>{this.cameraMode=!this.cameraMode;$('#cameraMode').classList.toggle('active',this.cameraMode);$('#cameraMode').setAttribute('aria-pressed',String(this.cameraMode));this.updateLabels(true);});
-  $('#resetCamera').addEventListener('click',()=>{this.scene.resetCamera();this.toast('전체가 보이는 처음 시점');});
+  $('#resetCamera').addEventListener('click',()=>{this.scene.resetCamera();this.toast('resetDone');});
   $('#prevBowl').addEventListener('click',()=>this.scene.focus(this.scene.focusIndex-1));$('#nextBowl').addEventListener('click',()=>this.scene.focus(this.scene.focusIndex+1));
   $('#appendix').addEventListener('click',()=>this.appendix(!this.scene.appendix));$('#backBowl').addEventListener('click',()=>this.appendix(false));$('#scrapeButton').addEventListener('click',()=>this.scrape());$('#showFrog').addEventListener('click',()=>this.appendix(true));
   $('#volume').addEventListener('input',e=>{this.audio.volume=+e.target.value/100;this.save();});$('#waves').addEventListener('input',e=>{this.audio.waves=+e.target.value/100;this.save();});$('#room').addEventListener('input',e=>{this.audio.room=+e.target.value/100;this.save();});
@@ -1718,9 +1735,9 @@ class App{
   $('#resetValues').addEventListener('click',()=>{Object.assign(this.audio,{volume:1.45,cry:.78,waves:.92,room:.44,reference:.28,fracture:.08,harmony:true,original:false,uiSound:true});this.scene.tearAmount=1;this.scene.wrinkleAmount=1;this.scene.reduced=false;this.force=.78;this.syncControls();this.save();this.updateLabels(true);});
   $('#copyValues').addEventListener('click',async()=>{
    const a=this.audio,text=`CRYING BOWL v0.4.1 · volume ${a.volume} / cry ${a.cry} / waves ${a.waves} / room ${a.room} / reference ${a.reference} / fracture ${a.fracture} / tears ${this.scene.tearAmount} / wrinkles ${this.scene.wrinkleAmount}`;
-   try{await navigator.clipboard.writeText(text);this.toast('설정값을 복사했어');}catch(_){const ta=document.createElement('textarea');ta.value=text;$('#settings').append(ta);ta.select();try{document.execCommand('copy');}catch(_){}setTimeout(()=>ta.remove(),5000);}
+   try{await navigator.clipboard.writeText(text);this.toast('copied');}catch(_){const ta=document.createElement('textarea');ta.value=text;$('#settings').append(ta);ta.select();try{document.execCommand('copy');}catch(_){}setTimeout(()=>ta.remove(),5000);}
   });
-  $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(_){this.toast('전체 화면을 지원하지 않는 브라우저');}});
+  $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(_){this.toast('noFull');}});
   for(const btn of document.querySelectorAll('.note')){
    btn.addEventListener('pointerdown',async e=>{e.preventDefault();await this.start();this.hit(+btn.dataset.id,e.shiftKey?1.16:this.force);btn.blur();});
    btn.addEventListener('click',async e=>{if(e.detail===0){await this.start();this.hit(+btn.dataset.id,this.force);}});
@@ -1760,7 +1777,7 @@ class App{
   canvas.addEventListener('wheel',e=>{e.preventDefault();this.scene.zoom(Math.exp(clamp(e.deltaY,-150,150)*.0014));},{passive:false});
   
   window.addEventListener('keydown',async e=>{
-   if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable)return;
+   if(bowlLocale.editing(e)||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable)return;
    if(e.key==='Escape'){if(!$('#settings').hidden)this.settings(false);else if(this.scene.appendix)this.appendix(false);return;}
    if(e.code==='Space'){e.preventDefault();this.damp();return;}
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!this.scene.appendix)this.scene.focus(this.scene.focusIndex+(e.key==='ArrowLeft'?-1:1));return;}
@@ -1772,13 +1789,13 @@ class App{
   window.addEventListener('resize',()=>this.resize());
   window.addEventListener('blur',()=>this.releaseAll());
   document.addEventListener('visibilitychange',()=>{this.releaseAll();this.lastFrame=performance.now();if(!this.audio.ctx)return;if(document.hidden)this.audio.ctx.suspend();else if(this.started)this.audio.ctx.resume().catch(()=>{});});
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.fail(new Error('그래픽 연결이 끊겼습니다. 다시 열어 주세요.'));});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.fail(bowlLocale.error('lostGL'));});
  }
  updateLabels(force=false){
   const i=this.scene.focusIndex,key=`${i}-${this.scene.appendix}-${this.audio.original}-${this.cameraMode}`;if(!force&&this.labelKey===key)return;this.labelKey=key;
   $('#focusLabel').innerHTML=`${String(i+1).padStart(2,'0')} <em>/ ${String(this.scene.bowls.length).padStart(2,'0')}</em> · ${NOTES[i].name}`;
-  $('#profileLabel').textContent=this.scene.appendix?'개구리':'크라잉볼';
-  $('#hint').textContent=this.cameraMode?'드래그로 원 바깥 둘러보기 · 휠 / 두 손가락으로 확대':'볼: 연주 · 배경: 회전 · 휠 / 두 손가락: 확대';
+  bowlLocale.bind($('#profileLabel'),'msg',this.scene.appendix?'frog':'bowls');
+  bowlLocale.bind($('#hint'),'msg',this.cameraMode?'orbitHint':'playHint');
   for(const b of document.querySelectorAll('.note'))b.classList.toggle('focused',+b.dataset.id===i);
  }
  loop(){
@@ -2036,5 +2053,5 @@ BowlVoice.prototype.calm=function(dt){
 window.addEventListener('DOMContentLoaded',()=>{window.__cryingBowl=new App();window.__cryingBowl.init();});
 
 </script>
-<script src="./extra-instruments.js?v=4.8"></script>
+<script src="./extra-instruments.js?v=4.9"></script>
 </body></html>
