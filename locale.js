@@ -7,7 +7,7 @@ const bowlLocale = (() => {
     back: ["돌아가기", "Back", "戻る", "返回", "返回"],
     description: ["CRYING BOWL — 크라잉볼을 두드리고, 개구리를 긁고, 띵샤와 오카리나를 연주하세요.", "Strike crying bowls, scrape the frog, clash the tingsha and play the ocarina.", "ボウルを打ち、カエルの背をこすり、ティンシャやオカリナを奏でよう。", "敲响哭泣钵，刮奏木蛙，再试试碰铃和陶笛。", "敲響哭泣缽，刮奏木蛙，再試試碰鈴和陶笛。"],
     imageAlt: ["푸른 눈물을 흘리는 청동 크라잉볼", "A bronze crying bowl shedding blue tears", "青い涙を流す青銅のボウル", "流着蓝色眼泪的青铜哭泣钵", "流著藍色眼淚的青銅哭泣缽"],
-    stageBowls: ["다섯 크라잉볼과 세 아기보울. 볼을 두드리거나 숫자 1부터 8로 연주합니다. 배경을 끌면 바깥에서 둘러봅니다.", "Five crying bowls and three baby bowls. Tap a bowl or press 1–8 to play. Drag the background to look around.", "5つのボウルと3つの赤ちゃんボウル。タップか数字キー1〜8で演奏。背景をドラッグすると見回せます。", "五只哭泣钵和三只小钵。点钵或按数字键 1–8 演奏，拖动背景可环顾四周。", "五隻哭泣缽和三隻小缽。點選缽或按數字鍵 1–8 演奏，拖曳背景可環顧四周。"],
+    stageBowls: ["다섯 크라잉볼과 세 아기보울. 볼을 두드리거나 숫자 1부터 8로 연주합니다. 배경을 끌면 바깥에서 둘러봅니다.", "Five crying bowls and three baby bowls. Tap a bowl or press 1–8 to play. Drag the background to look around.", "5つのボウルと3つの赤ちゃんボウル。タップか数字キー1〜8で演奏。背景をドラッグすると見回せます。", "五只哭泣钵和三只宝宝钵。点钵或按数字键 1–8 演奏，拖动背景可环顾四周。", "五隻哭泣缽和三隻寶寶缽。點選缽或按數字鍵 1–8 演奏，拖曳背景可環顧四周。"],
     windToggle: ["바람 연주 켜기 / 끄기", "Toggle wind playing", "風の演奏をオン／オフ", "切换风奏", "切換風奏"],
     wind: ["바람 연주", "Wind playing", "風の演奏", "风奏", "風奏"],
     dampTip: ["가라앉히기 · 스페이스", "Dampen the sound · Space", "響きを止める・スペース", "止音 · 空格键", "止音 · 空白鍵"],
@@ -33,9 +33,9 @@ const bowlLocale = (() => {
     note3: ["뒤쪽 왼쪽 볼, E, 단축키 3", "Back left bowl, E, key 3", "左奥のボウル、E、キー3", "左后方的钵，E，按键 3", "左後方的缽，E，按鍵 3"],
     note4: ["오른쪽 볼, G, 단축키 4", "Right bowl, G, key 4", "右のボウル、G、キー4", "右侧钵，G，按键 4", "右側缽，G，按鍵 4"],
     note5: ["뒤쪽 오른쪽 볼, D, 단축키 5", "Back right bowl, D, key 5", "右奥のボウル、D、キー5", "右后方的钵，D，按键 5", "右後方的缽，D，按鍵 5"],
-    note6: ["아기보울 A, 숫자 6", "Baby bowl, A, key 6", "赤ちゃんボウル、A、キー6", "小钵 A，数字键 6", "小缽 A，數字鍵 6"],
-    note7: ["아기보울 C, 숫자 7", "Baby bowl, C, key 7", "赤ちゃんボウル、C、キー7", "小钵 C，数字键 7", "小缽 C，數字鍵 7"],
-    note8: ["아기보울 E, 숫자 8", "Baby bowl, E, key 8", "赤ちゃんボウル、E、キー8", "小钵 E，数字键 8", "小缽 E，數字鍵 8"],
+    note6: ["아기보울 A, 숫자 6", "Baby bowl, A, key 6", "赤ちゃんボウル、A、キー6", "宝宝钵 A，数字键 6", "寶寶缽 A，數字鍵 6"],
+    note7: ["아기보울 C, 숫자 7", "Baby bowl, C, key 7", "赤ちゃんボウル、C、キー7", "宝宝钵 C，数字键 7", "寶寶缽 C，數字鍵 7"],
+    note8: ["아기보울 E, 숫자 8", "Baby bowl, E, key 8", "赤ちゃんボウル、E、キー8", "宝宝钵 E，数字键 8", "寶寶缽 E，數字鍵 8"],
     strike: ["타격", "Strike", "打ち方", "敲击", "敲擊"],
     soft: ["약", "Soft", "弱", "轻", "輕"],
     medium: ["보통", "Medium", "中", "中", "中"],
@@ -199,7 +199,11 @@ const bowlLocale = (() => {
     return err;
   }
   function editing(e) {
-    return dialog.open || (['Enter', ' '].includes(e.key) && !!e.target?.closest?.('[data-open-language]'));
+    if (dialog.open) return true;
+    if (e.key !== 'Enter' && e.key !== ' ' && e.code !== 'Space') return false;
+    const control = e.target?.closest?.('button, a[href], [data-open-language]');
+    // Enter on the instrument itself is held until keyup.
+    return !!control && !(control.id === 'extraAction' && e.key === 'Enter');
   }
   return { text, bind, error, editing };
 })();

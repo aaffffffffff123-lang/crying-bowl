@@ -1351,7 +1351,11 @@ class ExtraController {
     for (const mode of ['tingsha', 'ocarina']) {
       const b = document.createElement('button'); b.id = `show-${mode}`; b.className = 'extra-tab'; b.type = 'button'; bowlLocale.bind(b, 'tip', mode);
       bowlLocale.bind(b, 'label', mode); b.setAttribute('aria-pressed', 'false'); b.innerHTML = ICONS[mode];
-      b.addEventListener('click', () => this.select(mode)); nav.append(b);
+      b.addEventListener('click', e => {
+        if (e.detail > 0) $('#stage').focus({ preventScroll: true });
+        this.select(mode);
+      });
+      nav.append(b);
     }
     const controls = document.createElement('div'); controls.id = 'extraControls';
     controls.innerHTML = '<button id="extraAction" type="button"></button><button id="extraStop" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg></button>';
@@ -1385,7 +1389,7 @@ class ExtraController {
       if (e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) this.press('key'); return; }
       if (/^Digit[1-8]$/.test(e.code) || ['ArrowLeft', 'ArrowRight'].includes(e.key) || 'asdfghjkr'.includes(e.key.toLowerCase())) e.stopImmediatePropagation();
     }, true);
-    window.addEventListener('keyup', e => { if (this.mode && e.key === 'Enter' && (!bowlLocale.editing(e) || this.holding === 'key')) { e.preventDefault(); this.release('key'); } }, true);
+    window.addEventListener('keyup', e => { if (e.key === 'Enter' && this.holding === 'key') { e.preventDefault(); this.release('key'); } }, true);
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stop(); });
     window.addEventListener('blur', () => { this.release('pointer'); this.release('button'); this.release('key'); });
     this.lastInput = -1e9;
