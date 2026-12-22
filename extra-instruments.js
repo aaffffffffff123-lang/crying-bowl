@@ -1155,9 +1155,10 @@ class ExtraVisuals {
     c.fov = (portrait ? 44 : 36) * Math.PI / 180; c.offset = (bottom - top) / scene.height;
     const tan = Math.tan(c.fov / 2), dist = Math.max(halfW / (tan * a * .92), halfH / (tan * room * .96)) + 2.2;
     const d = V.norm(dir); c.eye = V.add(target, V.mul(d, dist)); c.target = target; c.reye = [c.eye[0], -c.eye[1] - .26, c.eye[2]];
-    const proj = M.perspective(c.fov, a, .1, 150); proj[9] = -c.offset;
-    c.vp = M.mul(proj, M.look(c.eye, target)); c.rvp = M.mul(proj, M.look(c.reye, [target[0], -target[1] - .26, target[2]], [0, -1, 0]));
     c.forward = V.norm(V.sub(target, c.eye)); c.right = V.norm(V.cross(c.forward, [0, 1, 0])); c.up = V.norm(V.cross(c.right, c.forward));
+    c.near = scene.nearFor ? scene.nearFor(c) : .1;
+    const proj = M.perspective(c.fov, a, c.near, 150); proj[9] = -c.offset;
+    c.vp = M.mul(proj, M.look(c.eye, target)); c.rvp = M.mul(proj, M.look(c.reye, [target[0], -target[1] - .26, target[2]], [0, -1, 0]));
   }
   update(t, dt, audio) {
     this.t = t; if (!this.mode) return;

@@ -429,7 +429,27 @@ class Renderer{
  }
  compile(v,f){let g=this.gl,p=g.createProgram();for(let [s,t] of [[v,g.VERTEX_SHADER],[f,g.FRAGMENT_SHADER]]){let sh=g.createShader(t);g.shaderSource(sh,s);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(sh));g.attachShader(p,sh);}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));return p;}
  texture(){let g=this.gl,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([100,68,35,255]));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);return t;}
- resize(w,h,dpr){let g=this.gl;this.width=Math.round(w*dpr);this.height=Math.round(h*dpr);this.canvas.width=this.width;this.canvas.height=this.height;this.rw=Math.max(128,Math.round(this.width*.45));this.rh=Math.max(128,Math.round(this.height*.45));g.bindTexture(g.TEXTURE_2D,this.reflection);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,this.rw,this.rh,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,this.fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,this.reflection,0);g.bindRenderbuffer(g.RENDERBUFFER,this.depth);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT16,this.rw,this.rh);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,this.depth);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw bowlLocale.error('noBuffer');g.bindFramebuffer(g.FRAMEBUFFER,null);}
+ resize(w,h,dpr){let g=this.gl;this.width=Math.round(w*dpr);this.height=Math.round(h*dpr);this.canvas.width=this.width;this.canvas.height=this.height;this.rw=Math.max(128,Math.round(this.width*.45));this.rh=Math.max(128,Math.round(this.height*.45));g.bindTexture(g.TEXTURE_2D,this.reflection);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,this.rw,this.rh,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,this.fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,this.reflection,0);g.bindRenderbuffer(g.RENDERBUFFER,this.depth);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,this.rw,this.rh);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,this.depth);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw bowlLocale.error('noBuffer');g.bindFramebuffer(g.FRAMEBUFFER,null);}
+ // How close a drawn object comes to the camera: the corners of its box (padded for shader bending), along the view.
+ // The nearest one of each frame sets the next frame's near plane (see Scene.nearFor).
+ reach(obj,model){
+  const c=this._cam,m=obj.mesh;if(obj.floor||!c||!c.forward||!m||!m.verts)return; // the floor is taken from the view's bottom edge instead
+  if(!m.bb){let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;const v=m.verts;for(let i=0;i<v.length;i+=8){if(v[i]<x0)x0=v[i];if(v[i]>x1)x1=v[i];if(v[i+1]<y0)y0=v[i+1];if(v[i+1]>y1)y1=v[i+1];if(v[i+2]<z0)z0=v[i+2];if(v[i+2]>z1)z1=v[i+2];}
+   const pad=Math.sqrt((x1-x0)**2+(y1-y0)**2+(z1-z0)**2)*(m.morph?.3:.15);m.bb=[x0-pad,y0-pad,z0-pad,x1+pad,y1+pad,z1+pad];}
+  const b=m.bb,e=model,f=c.forward,o=c.eye,n=obj.instances!==undefined?obj.instances:1,mm=obj.instances!==undefined?obj.matrices:null;
+  if(obj.instances!==undefined&&!mm)return;
+  for(let k=0;k<n;k++){
+   let lo=Infinity,hi=-Infinity;
+   for(let i=0;i<8;i++){
+    let x=i&1?b[3]:b[0],y=i&2?b[4]:b[1],z=i&4?b[5]:b[2];
+    if(mm){const q=16*k,qx=mm[q]*x+mm[q+4]*y+mm[q+8]*z+mm[q+12],qy=mm[q+1]*x+mm[q+5]*y+mm[q+9]*z+mm[q+13],qz=mm[q+2]*x+mm[q+6]*y+mm[q+10]*z+mm[q+14];x=qx;y=qy;z=qz;}
+    const d=(e[0]*x+e[4]*y+e[8]*z+e[12]-o[0])*f[0]+(e[1]*x+e[5]*y+e[9]*z+e[13]-o[1])*f[1]+(e[2]*x+e[6]*y+e[10]*z+e[14]-o[2])*f[2];
+    if(d<lo)lo=d;if(d>hi)hi=d;
+   }
+   if(hi<0)continue;
+   if(lo<this._seen)this._seen=Math.max(0,lo);
+  }
+ }
  mesh(data,dynamic=false){
   const g=this.gl,m={vao:g.createVertexArray(),vbo:g.createBuffer(),ibo:g.createBuffer(),count:data.indices.length,verts:new Float32Array(data.vertices),dynamic,morph:!!data.targets};
   g.bindVertexArray(m.vao);g.bindBuffer(g.ARRAY_BUFFER,m.vbo);g.bufferData(g.ARRAY_BUFFER,m.verts,dynamic?g.DYNAMIC_DRAW:g.STATIC_DRAW);
@@ -444,15 +464,15 @@ class Renderer{
   }
   g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.ibo);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint32Array(data.indices),g.STATIC_DRAW);g.bindVertexArray(null);this._vao=null;return m;
  }
- updateMesh(m){const g=this.gl;g.bindBuffer(g.ARRAY_BUFFER,m.vbo);g.bufferSubData(g.ARRAY_BUFFER,0,m.verts);}
+ updateMesh(m){const g=this.gl;m.bb=null;g.bindBuffer(g.ARRAY_BUFFER,m.vbo);g.bufferSubData(g.ARRAY_BUFFER,0,m.verts);}
  u(name,v){let g=this.gl,l=this.uniforms[name];if(l===undefined)return;const c=this.ucache||(this.ucache={});
   if(typeof v==='number'){if(c[name]===v)return;c[name]=v;g.uniform1f(l,v);return;}
   const n=v.length,prev=c[name];
   if(prev&&prev.length===n){let same=true;for(let i=0;i<n;i++)if(prev[i]!==v[i]){same=false;break;}if(same)return;for(let i=0;i<n;i++)prev[i]=v[i];}else c[name]=Float32Array.from(v);
   if(n===16)g.uniformMatrix4fv(l,false,v);else if(n===3)g.uniform3fv(l,v);else if(n===32)g.uniform4fv(l,v);}
  blendState(on,add){const g=this.gl;if(this._blend!==on){this._blend=on;if(on)g.enable(g.BLEND);else g.disable(g.BLEND);}if(on&&this._add!==add){this._add=add;g.blendFunc(g.SRC_ALPHA,add?g.ONE:g.ONE_MINUS_SRC_ALPHA);}if(this._depth!==!on){this._depth=!on;g.depthMask(!on);}}
- begin(camera,time,ripples,mirror=false){let g=this.gl;g.bindFramebuffer(g.FRAMEBUFFER,mirror?this.fbo:null);g.viewport(0,0,mirror?this.rw:this.width,mirror?this.rh:this.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(this.program);this.u('uVP',mirror?camera.rvp:camera.vp);this.u('uReflectVP',camera.rvp);this.u('uEye',mirror?camera.reye:camera.eye);this.u('uTime',time);this.u('uRipples',ripples);this.u('uMirror',mirror?1:0);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,mirror?this.blank:this.reflection);g.uniform1i(this.uniforms.uReflection,1);this.draws=0;this.triangles=0;this._blend=undefined;this._add=undefined;this._depth=undefined;this._vao=null;g.depthMask(true);g.disable(g.BLEND);}
- draw(obj){if(obj.visible===false)return;let g=this.gl,mat=obj.mat||{};this.u('uInstanced',obj.instances!==undefined?1:0);this.u('uModel',obj.model||M.model(obj.pos,obj.scale,obj.rot));this.u('uKind',mat.kind||0);this.u('uColor',mat.color||[.55,.31,.11]);this.u('uMetal',mat.metal??.8);this.u('uRough',mat.rough??.32);this.u('uAlpha',mat.alpha??1);this.u('uGlow',mat.glow||0);this.u('uEnergy',obj.energy||0);this.u('uPulse',obj.pulse||0);this.u('uOpen',obj.open||0);this.u('uExpression',obj.expression||0);this.u('uBlink',obj.blink||0);this.u('uCrumple',obj.crumple||0);this.u('uMorph',obj.mesh.morph?1:0);this.u('uSeed',obj.seed||0);this.blendState(mat.alpha<1,!!mat.add);if(this._vao!==obj.mesh.vao){this._vao=obj.mesh.vao;g.bindVertexArray(obj.mesh.vao);}if(obj.instances!==undefined)g.drawElementsInstanced(g.TRIANGLES,obj.mesh.count,g.UNSIGNED_INT,0,obj.instances);else g.drawElements(g.TRIANGLES,obj.mesh.count,g.UNSIGNED_INT,0);this.draws++;this.triangles+=obj.mesh.count/3;}
+ begin(camera,time,ripples,mirror=false){let g=this.gl;this._cam=camera;this._mirror=mirror;if(!mirror){this._seen=Infinity;this._seenEye=camera.eye.slice();}g.bindFramebuffer(g.FRAMEBUFFER,mirror?this.fbo:null);g.viewport(0,0,mirror?this.rw:this.width,mirror?this.rh:this.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(this.program);this.u('uVP',mirror?camera.rvp:camera.vp);this.u('uReflectVP',camera.rvp);this.u('uEye',mirror?camera.reye:camera.eye);this.u('uTime',time);this.u('uRipples',ripples);this.u('uMirror',mirror?1:0);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,mirror?this.blank:this.reflection);g.uniform1i(this.uniforms.uReflection,1);this.draws=0;this.triangles=0;this._blend=undefined;this._add=undefined;this._depth=undefined;this._vao=null;g.depthMask(true);g.disable(g.BLEND);}
+ draw(obj){if(obj.visible===false)return;let g=this.gl,mat=obj.mat||{};this.u('uInstanced',obj.instances!==undefined?1:0);const model=obj.model||M.model(obj.pos,obj.scale,obj.rot);this.u('uModel',model);if(!this._mirror)this.reach(obj,model);this.u('uKind',mat.kind||0);this.u('uColor',mat.color||[.55,.31,.11]);this.u('uMetal',mat.metal??.8);this.u('uRough',mat.rough??.32);this.u('uAlpha',mat.alpha??1);this.u('uGlow',mat.glow||0);this.u('uEnergy',obj.energy||0);this.u('uPulse',obj.pulse||0);this.u('uOpen',obj.open||0);this.u('uExpression',obj.expression||0);this.u('uBlink',obj.blink||0);this.u('uCrumple',obj.crumple||0);this.u('uMorph',obj.mesh.morph?1:0);this.u('uSeed',obj.seed||0);this.blendState(mat.alpha<1,!!mat.add);if(this._vao!==obj.mesh.vao){this._vao=obj.mesh.vao;g.bindVertexArray(obj.mesh.vao);}if(obj.instances!==undefined)g.drawElementsInstanced(g.TRIANGLES,obj.mesh.count,g.UNSIGNED_INT,0,obj.instances);else g.drawElements(g.TRIANGLES,obj.mesh.count,g.UNSIGNED_INT,0);this.draws++;this.triangles+=obj.mesh.count/3;}
 }
 function gridMesh(nu,nv,fn){let v=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){let u=i/nu,t=j/nv,p=fn(u,t);let e=.0003,pu=fn(Math.min(1,u+e),t),mu=fn(Math.max(0,u-e),t),pv=fn(u,Math.min(1,t+e)),mv=fn(u,Math.max(0,t-e));let n=V.norm(V.cross(V.sub(pu,mu),V.sub(pv,mv)));v.push(...p,...n,u,t);}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){let a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,c,b,d,c);}return {vertices:v,indices:ix};}
 function lathe(profile,n=64){return gridMesh(n,profile.length-1,(u,t)=>{let k=t*(profile.length-1),a=Math.min(profile.length-2,Math.floor(k)),f=k-a,r=lerp(profile[a][0],profile[a+1][0],f),y=lerp(profile[a][1],profile[a+1][1],f);return [Math.sin(u*TAU)*r,y,Math.cos(u*TAU)*r]});}
@@ -1502,7 +1522,7 @@ class Scene{
  constructor(renderer){
   this.renderer=renderer;this.width=innerWidth;this.height=innerHeight;this.camera={};this.orbit={pitch:.365,zoom:1};this.viewAngle=0;this.targetAngle=0;this.appendixOrbit={pitch:.30,zoom:1};this.appendixViewAngle=.52;this.appendixTargetAngle=.52;this.focusIndex=0;this.appendix=false;this.reduced=false;this.tearAmount=1;this.wrinkleAmount=1;this.drops=[];this.splashes=[];this.rings=[];this.temple=[];this.fixed=[];this.reflFrame=0;
   const R=renderer;this.sphere=R.mesh(sphereData(14,10));this.quad=R.mesh(quadData);this.ring=R.mesh(torusData(1,.009,80,6));
-  this.floor={mesh:R.mesh(planeData),pos:[0,-.13,0],scale:[40,1,40],mat:{kind:2,color:[.022,.026,.029],metal:.8,rough:.18}};
+  this.floor={mesh:R.mesh(planeData),pos:[0,-.13,0],scale:[40,1,40],floor:true,mat:{kind:2,color:[.022,.026,.029],metal:.8,rough:.18}};
   this.sculpt=createBowlSculpt(this);this.sculptMid=createBowlSculpt(this,.67);this.sculptLow=createBowlSculpt(this,.40);
   this.bowls=NOTES.map((_,i)=>{
    const a=BOWL_ANGLES[i],sc=BOWL_SIZES[i],ring=6.4;
@@ -1571,6 +1591,17 @@ class Scene{
   }
   this.fitDistance=max;
  }
+ // Near plane as far out as the scene allows: phones with a 16-bit depth buffer otherwise cannot keep a bowl's
+ // inner wall behind its outer wall and the two flicker through each other in bands. The limit is the floor at
+ // the bottom edge of the view and the nearest object drawn last frame, less how far the camera has moved since.
+ nearFor(c){
+  const R=this.renderer,eye=c.eye,low=c.forward[1]-c.up[1]*(1+c.offset)*Math.tan(c.fov/2);
+  let reach=low<-.01&&eye[1]>-.13?(eye[1]+.13)/-low:Infinity;
+  const seen=R._seen,was=R._seenEye;
+  if(seen!==undefined&&was&&R._cam===c)reach=Math.min(reach,seen-Math.hypot(eye[0]-was[0],eye[1]-was[1],eye[2]-was[2]));
+  else reach=0;
+  return Math.min(30,Math.max(.1,reach*.7));
+ }
  updateCamera(){
   const a=this.width/this.height,c=this.camera;let target,eye;
   if(this.appendix){
@@ -1583,9 +1614,10 @@ class Scene{
    eye=V.add(target,V.mul(dir,this.fitDistance*this.orbit.zoom*(1+PLAY.wail.pull*(this.wailPull||0))));c.offset=this.centerNDC;
   }
   c.eye=eye;c.target=target;c.reye=[eye[0],-eye[1]-.26,eye[2]];
-  const proj=M.perspective(c.fov,a,.1,150);proj[9]=-c.offset;
-  c.vp=M.mul(proj,M.look(eye,target));c.rvp=M.mul(proj,M.look(c.reye,[target[0],-target[1]-.26,target[2]],[0,-1,0]));
   c.forward=V.norm(V.sub(target,eye));c.right=V.norm(V.cross(c.forward,[0,1,0]));c.up=V.norm(V.cross(c.right,c.forward));
+  c.near=this.nearFor(c);
+  const proj=M.perspective(c.fov,a,c.near,150);proj[9]=-c.offset;
+  c.vp=M.mul(proj,M.look(eye,target));c.rvp=M.mul(proj,M.look(c.reye,[target[0],-target[1]-.26,target[2]],[0,-1,0]));
   if(this.mallet&&!this.appendix){
    const angle=this.viewAngle,p=[Math.sin(angle)*8.7-Math.cos(angle)*3.2,.23,Math.cos(angle)*8.7+Math.sin(angle)*3.2];this.mallet.rest=p;
   }
@@ -2069,5 +2101,5 @@ BowlVoice.prototype.calm=function(dt){
 window.addEventListener('DOMContentLoaded',()=>{window.__cryingBowl=new App();window.__cryingBowl.init();});
 
 </script>
-<script src="./extra-instruments.js?v=4.10"></script>
+<script src="./extra-instruments.js?v=4.11"></script>
 </body></html>
