@@ -1850,7 +1850,7 @@ class App{
   window.addEventListener('resize',()=>this.resize());
   window.addEventListener('blur',()=>this.releaseAll());
   document.addEventListener('visibilitychange',()=>{this.releaseAll();this.lastFrame=performance.now();if(!this.audio.ctx)return;if(document.hidden)this.audio.ctx.suspend();else if(this.started)this.audio.ctx.resume().catch(()=>{});});
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.fail(bowlLocale.error('lostGL'));});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(window.reopenPage&&reopenPage()){this.ready=false;if(this.audio.ready)this.audio.damp();}else this.fail(bowlLocale.error('lostGL'));}); // 폰이 GPU를 다시 켠 것: 페이지를 알아서 다시 연다 (2분에 세 번까지)
  }
  updateLabels(force=false){
   const i=this.scene.focusIndex,key=`${i}-${this.scene.appendix}-${this.audio.original}-${this.cameraMode}`;if(!force&&this.labelKey===key)return;this.labelKey=key;
